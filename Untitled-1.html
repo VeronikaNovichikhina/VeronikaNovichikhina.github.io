@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио</title>
+<style>
+:root{color-scheme:light;--bg:#faf5ec;--alt:rgba(181,96,66,.06);--text:#3d211d;--muted:#72534c;--line:rgba(61,33,29,.16);--accent:#a9503a;--soft:#f3ddd0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:18px/1.65 system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+nav{position:fixed;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px;padding:16px 6vw;background:var(--bg)}
+nav a{color:var(--text);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5vw;padding:90px 8vw 40px}
+h1{font:600 clamp(2.6rem,7vw,5.5rem)/1.05 Georgia,serif;margin:8px 0 22px}
+h2{font:600 clamp(2rem,4vw,3rem)/1.2 Georgia,serif;margin-bottom:28px}
+h3{font-size:1.3rem;line-height:1.3;margin:24px 0 10px}
+p{margin-bottom:12px}
+.role{color:var(--accent);font-weight:600;font-size:1.2rem}
+.photo{display:block;width:100%;max-width:400px;aspect-ratio:3/4;object-fit:cover;margin:auto;background:var(--soft);border-radius:200px 200px 12px 12px}
+section{min-height:80vh;display:flex;align-items:center;padding:90px 8vw;scroll-margin-top:0}
+section:nth-of-type(odd){background:var(--alt)}
+.wrap{width:100%;max-width:1000px;margin:auto}
+.muted{color:var(--muted)}
+mark{background:var(--soft);color:inherit;padding:1px 6px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);border:2px solid var(--accent);padding:10px 24px;border-radius:40px;text-decoration:none;margin:14px 8px 0 0;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.ghost{background:none;color:var(--accent)}
+ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+li{border:1px solid var(--line);padding:5px 16px;border-radius:30px}
+li.main{border-color:var(--accent);background:var(--soft)}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;padding:44px 0;border-top:1px solid var(--line)}
+article>div{min-width:0}
+summary{cursor:pointer;color:var(--accent);margin-bottom:10px}
+.shots{display:flex;gap:12px;overflow-x:auto;align-self:start}
+.shots img{height:360px;border-radius:14px;border:1px solid var(--line)}
+footer{text-align:center;padding:28px}
+.js .reveal{opacity:0;transform:translateY(60px);transition:opacity .8s,transform .8s}
+.js .reveal.in{opacity:1;transform:none}
+.left{animation:l .9s ease both}.right{animation:r 1.1s ease .2s both}
+@keyframes l{from{opacity:0;transform:translateX(-80px)}}
+@keyframes r{from{opacity:0;transform:translateX(120px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.photo{max-width:240px}nav{justify-content:center;padding:10px;gap:2px 16px}.hero{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav{background:rgba(250,245,236,.8);backdrop-filter:blur(12px)}
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%);animation:float 18s ease-in-out infinite alternate}
+.glow i:nth-child(1){--c:rgba(214,122,92,.35);top:-20vmax;left:-15vmax}
+.glow i:nth-child(2){--c:rgba(242,190,160,.45);bottom:-25vmax;right:-15vmax;animation-duration:23s;animation-direction:alternate-reverse}
+.glow i:nth-child(3){--c:rgba(226,170,170,.3);top:25%;left:40%;animation-duration:29s}
+@keyframes float{to{transform:translate(18vw,12vh) scale(1.25)}}
+h1{background:linear-gradient(100deg,#3d211d 35%,#c4694e 50%,#3d211d 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.photo{box-shadow:0 0 70px rgba(169,80,58,.25)}
+.btn:not(.ghost){color:#faf5ec;box-shadow:0 8px 30px rgba(169,80,58,.25)}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav><a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#education">Образование</a><a href="#contacts">Контакты</a></nav>
+<header class="hero" id="top">
+  <div class="left">
+    <p class="role">Modile / Backend разработчик</p>
+    <h1>Привет, я<br>Новичихина Вероника Игоревна</h1>
+    <p>Создаю мобильные и backend-приложения и стараюсь понимать проект целиком.</p>
+    <a class="btn" href="#projects">Смотреть проекты</a> <a class="btn ghost" href="#contacts">Связаться</a>
+  </div>
+  <div class="right"><img class="photo" src="img/me.jpeg" alt="Моё фото"></div>
+</header>
+<main>
+<section id="about"><div class="wrap"><div class="reveal"><h2>Обо мне</h2>
+  <p>Мне интересно разрабатывать приложения не только со стороны интерфейса, но и со стороны серверной логики, обработки данных и работы с базами данных.</p>
+  <p>На Kotlin создаю интерфейсы Android-приложений с Jetpack Compose, изучаю MVVM и работу с REST API, развиваюсь в <mark>Kotlin Multiplatform</mark>.</p>
+  <p>На C# занимаюсь backend-разработкой и веб-приложениями на Blazor и MySQL. Интересуюсь проектированием API, структурой баз данных и архитектурой приложений.</p>
+  <p>Стараюсь понимать, как устроен проект целиком, и применяю новые технологии в собственных проектах.</p>
+  </div></div></section>
+<section id="skills"><div class="wrap"><div class="reveal">
+  <h2>Навыки</h2>
+  <h3>Языки</h3>
+  <ul><li class="main">Kotlin</li><li class="main">C#</li><li>Go (базовый)</li></ul>
+  <h3>Мобильная разработка</h3>
+  <ul><li>Android</li><li class="main">Jetpack Compose</li><li>MVVM</li><li>Clean Architecture</li><li>Coroutines / Flow</li><li>Hilt / Dagger</li></ul>
+  <h3>Backend и full-stack</h3>
+  <ul><li>Blazor</li><li class="main">ASP.NET Core</li><li>.NET Core</li><li>.NET Framework</li><li>MySQL</li><li>SQL</li><li>REST API</li><li>Swagger</li></ul>
+  <h3>Frontend</h3>
+  <ul><li>HTML</li><li>CSS</li><li>JavaScript (базовый)</li></ul>
+  <h3>Сервисы и инструменты</h3>
+  <ul><li>Firebase: Authentication, Firestore / Realtime Database, Analytics, Push Notifications</li><li>Git</li></ul>
+</div></div></section>
+<section id="projects"><div class="wrap">
+  <h2>Проекты</h2>
+  <div class="grid">
+    <article class="reveal"><div>
+      <h3>Веб-платформа для логистической компании</h3>
+      <p class="muted">Веб-платформа с применением методов машинного обучения.</p>
+      <p class="muted">Подробности и скриншоты скоро появятся.</p>
+    </div></article>
+     <article class="reveal"><div>
+      <h3>Учёт финансов</h3>
+      <p class="muted">Приложение для учёта финансов.</p>
+      <p class="muted">Подробности и скриншоты скоро появятся.</p>
+    </div></article>
+    <article class="reveal"><div>
+      <h3>Food Delivery App</h3>
+      <p class="muted">Android-приложение для доставки еды с простым интерфейсом: можно смотреть меню, искать блюда и собирать корзину.</p>
+      <p><mark>Kotlin, Jetpack Compose, MVVM, Firebase</mark></p>
+      <details>
+        <summary>Подробнее</summary>
+        <p><b>Вход:</b> регистрация и авторизация через Firebase Authentication.</p>
+        <p><b>Роли:</b> администратор добавляет блюда, пользователь выбирает их и управляет корзиной.</p>
+        <p><b>Каталог:</b> поиск и фильтры, синхронизация через Firestore в реальном времени.</p>
+        <p><b>Технологии:</b> Hilt, Navigation Compose, Kotlin Coroutines и Flow, Lottie.</p>
+        <p><b>Архитектура:</b> MVVM, где репозитории Firestore отвечают за данные, ViewModel за состояние, Compose за экраны.</p>
+      </details>
+      <a href="https://github.com/VeronikaNovichikhina/DeliveryFood.git">Код</a>
+      </div>
+      <div class="shots">
+       <a href="img/food1.png" target="_blank"><img src="img/food1.png" alt="Экран загрузки"></a>
+        <a href="img/food2.png" target="_blank"><img src="img/food2.png" alt="Экран входа"></a>
+        <a href="img/food3.png" target="_blank"><img src="img/food3.png" alt="Экран регистрации"></a>
+        <a href="img/food8.png" target="_blank"><img src="img/food8.png" alt="Главный экран"></a>
+        <a href="img/food2.png" target="_blank"><img src="img/food5.png" alt="Экран корзины"></a>
+        <a href="img/food11.png" target="_blank"><img src="img/food11.png" alt="Экран офрмление заказа наличными"></a>
+        <a href="img/food12.png" target="_blank"><img src="img/food12.png" alt="Экран офрмление заказа наличными"></a>
+        <a href="img/food6.png" target="_blank"><img src="img/food6.png" alt="Экран профиля пользователя"></a>
+        <a href="img/food7.png" target="_blank"><img src="img/food7.png" alt="Экран профиля админа"></a>
+        <a href="img/food10.png" target="_blank"><img src="img/food10.png" alt="Экран настроек профиля"></a>
+        <a href="img/food9.png" target="_blank"><img src="img/food9.png" alt="Экран после обновления профиля"></a>
+      </div>
+    </div></article>
+    <article class="reveal"><div>
+      <h3>FridgeChef</h3>
+      <p class="muted">Android-приложение, которое отвечает на вопрос «Что приготовить из того, что есть дома?». Вводишь продукты и получаешь рецепты, начиная с тех, где не хватает меньше всего.</p>
+      <p><mark>Kotlin, Jetpack Compose, Clean Architecture</mark></p>
+      <details>
+        <summary>Подробнее</summary>
+        <p><b>Продукты:</b> добавление и удаление, хранение на устройстве, список по алфавиту.</p>
+        <p><b>Поиск:</b> рецепты через Spoonacular API, видно, какие продукты есть и каких не хватает.</p>
+        <p><b>Рецепт:</b> фото, время, порции, ингредиенты с количеством и пошаговая инструкция.</p>
+        <p><b>Избранное:</b> доступно офлайн, сортируется по дате добавления.</p>
+        <p><b>Список покупок:</b> создаётся из рецепта, купленное отмечается и зачёркивается.</p>
+        <p><b>Технологии:</b> Hilt, Retrofit + Gson, Room, Coil, Navigation Compose.</p>
+        <p><b>Архитектура:</b> слои data, domain и presentation с ViewModel.</p>
+      </details>
+       <a href="https://github.com/VeronikaNovichikhina/FridgeAppAPI.git">Код</a> 
+      </div>
+      <div class="shots">
+       <a href="img/recipes1.png" target="_blank"><img src="img/recipes1.png" alt="Скриншот 1"></a>
+        <a href="img/recipes2.png" target="_blank"><img src="img/recipes2.png" alt="Скриншот 2"></a>
+        <a href="img/recipes3.png" target="_blank"><img src="img/recipes3.png" alt="Скриншот 3"></a>
+        <a href="img/recipes4.png" target="_blank"><img src="img/recipes4.png" alt="Скриншот 4"></a>
+        <a href="img/recipes5.png" target="_blank"><img src="img/recipes5.png" alt="Скриншот 5"></a>
+      </div>
+    </div></article>
+  </div>
+</div></section>
+<section id="education"><div class="wrap"><div class="reveal">
+  <h2>Образование</h2>
+  <p><mark>L.N. Gumilyov Eurasian National University</mark></p>
+  <p>Bachelor of Computer and Software Engineering, 2023–2027</p>
+  <h3>Сертификаты</h3>
+  <p>Development of Android mobile applications using Kotlin, Terricon school, май 2024</p>
+  <p>Generative AI for Everyone, Coursera, апрель 2025</p>
+  <p>AI-SANA, Phase 2 «Intellectual Technologies and Entrepreneurial Thinking», июнь 2026</p>
+  <h3>Публикация</h3>
+  <p>«Проектирование и реализация информационной системы логистической компании на основе объектно-реляционного подхода», «Ғылым және білім», май 2026</p>
+</div></div></section>
+<section id="contacts"><div class="wrap"><div class="reveal">
+  <h2>Контакты</h2>
+  <a class="btn" href="mailto:veronikastudy@mail.ru">Написать на почту</a>
+  <a class="btn" href="https://t.me/Ve00">Telegram</a>
+  <a class="btn" href="https://github.com/VeronikaNovichikhina">GitHub</a>
+</div></div></section>
+</main>
+<footer class="muted">Новичихина В.И., 2026</footer>
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+</script>
+</body>
+</html>
